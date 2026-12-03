@@ -1,0 +1,290 @@
+================================================================================
+STUDENT PERFORMANCE PREDICTION SYSTEM — COMPLETE COMMAND REFERENCE (WINDOWS)
+================================================================================
+Project Root: D:\minor_project\Student-Performance-Prediction-Model
+Python Version: 3.11.18 (venv)
+
+================================================================================
+1. ENVIRONMENT SETUP & VIRTUAL ENVIRONMENT ACTIVATION
+================================================================================
+
+# Navigate to project directory
+cd D:\minor_project\Student-Performance-Prediction-Model
+
+# Create Python 3.11 virtual environment (if setting up fresh)
+python -m venv venv
+
+# Allow PowerShell activation scripts (one-time per user)
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Or bypass for current PowerShell window only
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+
+# Activate virtual environment (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Activate virtual environment (Command Prompt / cmd.exe)
+venv\Scripts\activate.bat
+
+# Install runtime dependencies
+pip install -r requirements.txt
+
+# Install runtime + testing dependencies
+pip install -r requirements-dev.txt
+
+# Verify core library versions inside venv
+python -c "import pandas, numpy, sklearn, matplotlib, seaborn, plotly, streamlit, mlflow, dvc, fastapi, prometheus_client, pytest; print('All dependencies OK')"
+
+================================================================================
+2. DATA DOWNLOAD, VALIDATION, EDA & PREPROCESSING
+================================================================================
+
+# Step 1: Download raw UCI Student Performance dataset (data/raw/student-mat.csv)
+python -m src.data.download_data
+
+# Force re-download raw dataset
+python -m src.data.download_data --force
+
+# Step 2: Validate dataset schema, data types, bounds, missing values & duplicates
+python -m src.data.validate_data
+
+# Step 3: Run Exploratory Data Analysis & generate charts in reports/figures/
+python -m src.data.eda
+
+# Step 4: Clean duplicates, derive target tiers & create stratified train/test splits
+python -m src.data.preprocess
+
+# Step 5: Fit feature engineering & ColumnTransformer strictly on training data
+python -m src.features.build_features
+
+================================================================================
+3. MODEL TRAINING, EVALUATION & FULL PIPELINE EXECUTION
+================================================================================
+
+# Train & tune DecisionTree and RandomForest (Classification + Regression)
+python -m src.models.train
+
+# Evaluate models, generate comparison plots, and select best artifacts
+python -m src.models.evaluate
+
+# Run the entire ML pipeline in one command (Validation -> EDA -> Split -> Features -> Train -> Evaluate)
+python -m scripts.run_pipeline
+
+# Run full pipeline including raw download and MLflow experiment logging
+python -m scripts.run_pipeline --download --with-mlflow
+
+# Run full pipeline skipping EDA chart regeneration
+python -m scripts.run_pipeline --skip-eda
+
+================================================================================
+4. MLFLOW EXPERIMENT TRACKING & MODEL REGISTRY
+================================================================================
+
+# Log all 4 candidate runs, plots, metrics & register winners in sqlite:///mlflow.db
+python -m src.models.mlflow_tracking
+
+# Start local MLflow Tracking UI (http://127.0.0.1:5000)
+python -m scripts.start_mlflow --host 127.0.0.1 --port 5000
+
+# Optional: Serve registered MLflow Regressor via MLflow's built-in REST server
+$env:MLFLOW_TRACKING_URI = "sqlite:///mlflow.db"
+mlflow models serve -m "models:/StudentPerformanceRegressor/1" -p 5001 --no-conda
+
+================================================================================
+5. DVC DATA & PIPELINE VERSIONING
+================================================================================
+
+# Prepend venv\Scripts to PATH so DVC stages use venv's Python 3.11
+$env:Path = "$PWD\venv\Scripts;$env:Path"
+
+# Initialize DVC & configure local storage remote (already configured)
+dvc init
+dvc remote add -d local_storage .dvc-local-remote
+
+# Track raw dataset with DVC
+dvc add data/raw/student-mat.csv
+
+# View pipeline Directed Acyclic Graph (DAG)
+dvc dag
+
+# Reproduce all pipeline stages (tracks params.yaml & dvc.lock)
+dvc repro
+
+# Check pipeline & data synchronization status
+dvc status
+
+# Show tracked pipeline metrics
+dvc metrics show
+
+# Push DVC-tracked data and models to local remote
+dvc push
+
+# Pull DVC-tracked data and models from remote
+dvc pull
+
+================================================================================
+6. STREAMLIT INTERACTIVE DASHBOARD
+================================================================================
+
+# Start Streamlit web dashboard (http://localhost:8501)
+streamlit run app/app.py
+
+# Start Streamlit on a custom port (e.g., if 8501 is in use)
+streamlit run app/app.py --server.port 8502
+
+================================================================================
+7. FASTAPI REST API & SWAGGER / HTTP TESTING
+================================================================================
+
+# Start FastAPI server with hot-reload (Swagger UI: http://127.0.0.1:8000/docs)
+uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --reload
+
+# Test GET /health endpoint (PowerShell)
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/health"
+
+# Test GET /model-info endpoint
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/model-info"
+
+# Test POST /predict endpoint (single student)
+$body = @{ G1 = 14; G2 = 15; studytime = 3; absences = 2; failures = 0; schoolsup = "no"; famsup = "yes" } | ConvertTo-Json
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/predict" -Method Post -ContentType "application/json" -Body $body
+
+# Test POST /predict/batch endpoint (multiple students)
+$batch = @{ students = @(@{ G1 = 6; G2 = 6; absences = 16; failures = 2 }, @{ G1 = 17; G2 = 18; absences = 0; failures = 0 }) } | ConvertTo-Json -Depth 4
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/predict/batch" -Method Post -ContentType "application/json" -Body $batch
+
+# Test GET /monitoring/summary endpoint
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/monitoring/summary"
+
+# Test GET /metrics endpoint (Prometheus exposition metrics)
+Invoke-WebRequest -Uri "http://127.0.0.1:8000/metrics" -UseBasicParsing | Select-Object -ExpandProperty Content
+
+================================================================================
+8. PYTHON INFERENCE API & EXPLAINABILITY (DIRECT CLI TEST)
+================================================================================
+
+# Test StudentPerformancePredictor directly in Python
+python -c "from src.models.predict import StudentPerformancePredictor; p = StudentPerformancePredictor(); print(p.predict_one({'G1': 14, 'G2': 15, 'studytime': 3, 'absences': 2, 'failures': 0}, fill_optional_defaults=True))"
+
+================================================================================
+9. MONITORING & SYNTHETIC DRIFT DEMONSTRATION
+================================================================================
+
+# Inspect live SQLite monitoring summary
+python -m src.monitoring.prediction_monitor
+
+# Run synthetic anonymized monitoring & z-score drift demonstration (25 records -> data/monitoring_demo.db)
+python -m src.monitoring.prediction_monitor --demo --samples 25
+
+================================================================================
+10. AUTOMATED TESTING & CODE QUALITY CHECKS
+================================================================================
+
+# Run full Pytest test suite (42 unit, API, UI, k8s & integration tests)
+pytest -v
+
+# Run individual test modules
+pytest -v tests/test_data.py
+pytest -v tests/test_preprocessing.py
+pytest -v tests/test_training.py
+pytest -v tests/test_prediction.py
+pytest -v tests/test_explainability.py
+pytest -v tests/test_mlflow.py
+pytest -v tests/test_app.py
+pytest -v tests/test_api.py
+pytest -v tests/test_k8s.py
+pytest -v tests/test_monitoring_stack.py
+pytest -v tests/test_pipeline_integration.py
+
+# Syntax compilation check across all modules
+python -m compileall -q src app scripts tests
+
+# Ruff static lint check (using uvx)
+uvx ruff check src app scripts tests --select E9,F63,F7,F82
+
+================================================================================
+11. DOCKER & PROMETHEUS + GRAFANA OBSERVABILITY STACK
+================================================================================
+(Requires Docker Desktop installed and running on Windows)
+
+# Build standalone Docker image
+docker build -t student-performance:latest .
+
+# Run Streamlit container directly
+docker run -p 8501:8501 student-performance:latest
+
+# Run FastAPI container directly from the same image
+docker run -p 8000:8000 student-performance:latest uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+
+# Build and start full stack (Streamlit + FastAPI + Prometheus + Grafana)
+docker compose up --build
+
+# Service URLs when Docker Compose is running:
+#   Streamlit Dashboard : http://localhost:8501
+#   FastAPI Swagger UI  : http://localhost:8000/docs
+#   FastAPI Metrics     : http://localhost:8000/metrics
+#   Prometheus UI       : http://localhost:9090
+#   Grafana Dashboard   : http://localhost:3000
+
+# Stop Docker Compose services
+docker compose down
+
+================================================================================
+12. KUBERNETES LOCAL DEPLOYMENT (DOCKER DESKTOP K8S / MINIKUBE / KIND)
+================================================================================
+(Requires kubectl + local Kubernetes cluster)
+
+# Build local image (for Minikube add: minikube image load student-performance:latest)
+docker build -t student-performance:latest .
+
+# Deploy namespace, ConfigMap, PVCs, Streamlit & FastAPI Deployments + Services
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/pvc.yaml
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+kubectl apply -f k8s/api-deployment.yaml
+kubectl apply -f k8s/api-service.yaml
+
+# Deploy Prometheus & Grafana monitoring in Kubernetes
+kubectl create configmap grafana-dashboard-json --from-file=monitoring/grafana/dashboards/student_performance_dashboard.json -n student-performance --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/monitoring.yaml
+
+# Check cluster status
+kubectl get all -n student-performance
+kubectl get pvc -n student-performance
+
+# Access via NodePorts:
+#   Streamlit : http://localhost:30501
+#   FastAPI   : http://localhost:30800/docs
+#   Prometheus: http://localhost:30900
+#   Grafana   : http://localhost:30300
+
+# Or port-forward directly:
+kubectl port-forward -n student-performance svc/student-performance-web 8501:8501
+kubectl port-forward -n student-performance svc/student-performance-api 8000:8000
+
+# Delete all Kubernetes resources cleanly
+kubectl delete namespace student-performance
+
+================================================================================
+13. GIT VERSION CONTROL & GITHUB ACTIONS CI/CD
+================================================================================
+
+# Check repository status, branches, and commit history
+git status
+git branch -a
+git log --oneline -n 5
+
+# Stage, commit, and push updates to GitHub (triggers .github/workflows/ci.yml)
+git add .
+git commit -m "Describe your changes"
+git push -u origin main
+git push origin develop
+
+================================================================================
+14. JUPYTER EDA NOTEBOOK (OPTIONAL)
+================================================================================
+
+# Open interactive EDA notebook in VS Code or Jupyter (if jupyter is installed)
+# File: notebooks/01_eda.ipynb

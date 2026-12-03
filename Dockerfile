@@ -28,15 +28,15 @@ COPY .streamlit/ ./.streamlit/
 RUN mkdir -p /app/data/raw /app/data/processed /app/models/artifacts /app/reports/figures /app/reports/evaluation /app/monitoring \
     && python -m scripts.run_pipeline --download
 
-# Create non-root user and transfer ownership of runtime directories
-RUN useradd --create-home --shell /bin/bash appuser \
+# Create non-root user (numeric UID 1000 for Kubernetes runAsNonRoot compatibility)
+RUN useradd --uid 1000 --create-home --shell /bin/bash appuser \
     && chown -R appuser:appuser /app
 
-USER appuser
+USER 1000
 
-EXPOSE 8501
+EXPOSE 8501 8000
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)" || exit 1
 
-ENTRYPOINT ["python", "-m", "scripts.docker_entrypoint"]
+CMD ["python", "-m", "scripts.docker_entrypoint"]

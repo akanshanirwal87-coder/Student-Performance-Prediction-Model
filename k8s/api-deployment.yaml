@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-performance-api
+  namespace: student-performance
+  labels:
+    app: student-performance-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: student-performance-api
+  template:
+    metadata:
+      labels:
+        app: student-performance-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: fastapi-service
+          image: student-performance:latest
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: student-performance-config
+          volumeMounts:
+            - name: api-monitoring-storage
+              mountPath: /app/monitoring
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+      volumes:
+        - name: api-monitoring-storage
+          persistentVolumeClaim:
+            claimName: api-monitoring-pvc

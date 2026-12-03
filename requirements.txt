@@ -17,6 +17,7 @@ dvc==3.67.1
 streamlit==1.68.0
 fastapi==0.165.1
 uvicorn==0.55.0
+prometheus-client==0.26.0
 
 # Configuration & Environment
 pyyaml==6.0.4

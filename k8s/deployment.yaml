@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-performance-web
+  namespace: student-performance
+  labels:
+    app: student-performance-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: student-performance-web
+  template:
+    metadata:
+      labels:
+        app: student-performance-web
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: streamlit-dashboard
+          image: student-performance:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8501
+          envFrom:
+            - configMapRef:
+                name: student-performance-config
+          volumeMounts:
+            - name: monitoring-storage
+              mountPath: /app/monitoring
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+      volumes:
+        - name: monitoring-storage
+          persistentVolumeClaim:
+            claimName: monitoring-pvc

@@ -83,3 +83,22 @@ def test_predict_batch_students(api_client: TestClient) -> None:
     body = resp.json()
     assert body["count"] == 2
     assert len(body["predictions"]) == 2
+
+
+def test_prometheus_metrics_endpoint(api_client: TestClient) -> None:
+    assert api_client.get("/health").status_code == 200
+    assert (
+        api_client.post(
+            "/predict",
+            json={"G1": 12, "G2": 13, "absences": 35, "failures": 0},
+        ).status_code
+        == 200
+    )
+
+    metrics_resp = api_client.get("/metrics")
+    assert metrics_resp.status_code == 200
+    text = metrics_resp.text
+    assert "spp_http_requests_total" in text
+    assert "spp_predictions_total" in text
+    assert "spp_unusual_inputs_total" in text
+    assert "spp_model_loaded" in text
