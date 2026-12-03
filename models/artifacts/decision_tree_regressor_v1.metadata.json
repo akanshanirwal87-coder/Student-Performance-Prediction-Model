@@ -1,0 +1,21 @@
+{
+  "model_name": "decision_tree_regressor",
+  "task_type": "regression",
+  "algorithm": "DecisionTreeRegressor",
+  "best_params": {
+    "max_depth": 3,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2
+  },
+  "cv_folds": 5,
+  "cv_scoring": "r2",
+  "cv_best_score": 0.7973,
+  "train_score": 0.8715,
+  "random_state": 42,
+  "model_version": "v1",
+  "dataset_fingerprint": "e47f9ee225e1",
+  "schema_mode": "uci_absences",
+  "train_rows": 316,
+  "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\decision_tree_regressor_v1.joblib",
+  "saved_at_utc": "2026-12-03T15:12:59.934336+00:00"
+}

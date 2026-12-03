@@ -1,0 +1,110 @@
+stages:
+  validate_data:
+    cmd: python -m src.data.validate_data
+    deps:
+      - data/raw/student-mat.csv
+      - src/data/validate_data.py
+      - configs/model_config.yaml
+    params:
+      - data
+    metrics:
+      - reports/evaluation/data_validation_report.json:
+          cache: false
+
+  preprocess:
+    cmd: python -m src.data.preprocess
+    deps:
+      - data/raw/student-mat.csv
+      - reports/evaluation/data_validation_report.json
+      - src/data/preprocess.py
+      - src/data/validate_data.py
+      - src/data/eda.py
+    params:
+      - project.random_state
+      - data
+      - target
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+    metrics:
+      - reports/evaluation/preprocess_summary.json:
+          cache: false
+
+  build_features:
+    cmd: python -m src.features.build_features
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/features/build_features.py
+    params:
+      - data.schema_mode
+      - features
+      - target
+    outs:
+      - data/processed/X_train_features.csv
+      - data/processed/X_test_features.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+      - data/processed/preprocessor.joblib
+    metrics:
+      - reports/evaluation/feature_engineering_summary.json:
+          cache: false
+
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/preprocessor.joblib
+      - src/models/train.py
+      - src/features/build_features.py
+      - src/models/model_utils.py
+    params:
+      - project.random_state
+      - data.schema_mode
+      - target
+      - features
+      - training
+    outs:
+      - models/artifacts/decision_tree_classifier_v1.joblib
+      - models/artifacts/random_forest_classifier_v1.joblib
+      - models/artifacts/decision_tree_regressor_v1.joblib
+      - models/artifacts/random_forest_regressor_v1.joblib
+    metrics:
+      - reports/evaluation/training_summary.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.models.evaluate
+    deps:
+      - data/processed/test.csv
+      - models/artifacts/decision_tree_classifier_v1.joblib
+      - models/artifacts/random_forest_classifier_v1.joblib
+      - models/artifacts/decision_tree_regressor_v1.joblib
+      - models/artifacts/random_forest_regressor_v1.joblib
+      - src/models/evaluate.py
+      - src/models/model_utils.py
+    params:
+      - data
+      - target
+    outs:
+      - models/artifacts/best_classifier.joblib
+      - models/artifacts/best_regressor.joblib
+      - models/artifacts/model_registry.json:
+          cache: false
+      - reports/evaluation/model_selection_report.md:
+          cache: false
+      - reports/evaluation/feature_importance.json:
+          cache: false
+      - reports/figures/confusion_matrix_decision_tree.png:
+          cache: false
+      - reports/figures/confusion_matrix_random_forest.png:
+          cache: false
+      - reports/figures/model_evaluation_comparison.png:
+          cache: false
+      - reports/figures/regression_predictions_vs_actual.png:
+          cache: false
+      - reports/figures/feature_importance.png:
+          cache: false
+    metrics:
+      - reports/evaluation/evaluation_metrics.json:
+          cache: false

@@ -1,0 +1,34 @@
+{
+  "updated_at_utc": "2026-12-03T15:14:23.673046+00:00",
+  "active_version": "v1",
+  "best_classifier": {
+    "model_name": "decision_tree_classifier",
+    "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\best_classifier.joblib",
+    "test_metrics": {
+      "accuracy": 0.8861,
+      "precision_weighted": 0.8924,
+      "recall_weighted": 0.8861,
+      "f1_weighted": 0.8864,
+      "precision_macro": 0.9295,
+      "recall_macro": 0.8984,
+      "f1_macro": 0.9108,
+      "at_risk_recall": 0.8846,
+      "labels": [
+        "At Risk",
+        "Average",
+        "Good",
+        "Excellent"
+      ]
+    }
+  },
+  "best_regressor": {
+    "model_name": "random_forest_regressor",
+    "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\best_regressor.joblib",
+    "test_metrics": {
+      "mae": 1.1235,
+      "mse": 2.714,
+      "rmse": 1.6474,
+      "r2": 0.8684
+    }
+  }
+}

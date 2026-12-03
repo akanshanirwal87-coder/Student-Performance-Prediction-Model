@@ -1,0 +1,84 @@
+{
+  "tracking_uri": "sqlite:///D:/minor_project/Student-Performance-Prediction-Model/mlflow.db",
+  "artifact_root": "D:\\minor_project\\Student-Performance-Prediction-Model\\mlartifacts",
+  "experiment_name": "Student-Performance-Prediction",
+  "experiment_id": "1",
+  "runs": [
+    {
+      "run_id": "55e2ecc27b41452097b5cc25eac09b65",
+      "run_name": "decision_tree_classifier_v1",
+      "model_name": "decision_tree_classifier",
+      "task_type": "classification",
+      "selected": true,
+      "registered_model_name": "StudentPerformanceClassifier",
+      "metrics": {
+        "cv_best_score": 0.8316,
+        "train_score": 0.8704,
+        "generalization_gap": 0.0,
+        "accuracy": 0.8861,
+        "precision_weighted": 0.8924,
+        "recall_weighted": 0.8861,
+        "f1_weighted": 0.8864,
+        "precision_macro": 0.9295,
+        "recall_macro": 0.8984,
+        "f1_macro": 0.9108,
+        "at_risk_recall": 0.8846
+      }
+    },
+    {
+      "run_id": "07ed9dec7efd41a896d1caa01242d799",
+      "run_name": "random_forest_classifier_v1",
+      "model_name": "random_forest_classifier",
+      "task_type": "classification",
+      "selected": false,
+      "registered_model_name": null,
+      "metrics": {
+        "cv_best_score": 0.8419,
+        "train_score": 0.9905,
+        "generalization_gap": 0.1174,
+        "accuracy": 0.8734,
+        "precision_weighted": 0.883,
+        "recall_weighted": 0.8734,
+        "f1_weighted": 0.8731,
+        "precision_macro": 0.9239,
+        "recall_macro": 0.8818,
+        "f1_macro": 0.897,
+        "at_risk_recall": 0.8846
+      }
+    },
+    {
+      "run_id": "89e26308f87c42e1a225d57cdf53a8f2",
+      "run_name": "decision_tree_regressor_v1",
+      "model_name": "decision_tree_regressor",
+      "task_type": "regression",
+      "selected": false,
+      "registered_model_name": null,
+      "metrics": {
+        "cv_best_score": 0.7973,
+        "train_score": 0.8715,
+        "generalization_gap": 0.0516,
+        "mae": 1.2584,
+        "mse": 3.7142,
+        "rmse": 1.9272,
+        "r2": 0.8199
+      }
+    },
+    {
+      "run_id": "4ecf47fb4e5e4e9e98c44ee244303e9a",
+      "run_name": "random_forest_regressor_v1",
+      "model_name": "random_forest_regressor",
+      "task_type": "regression",
+      "selected": true,
+      "registered_model_name": "StudentPerformanceRegressor",
+      "metrics": {
+        "cv_best_score": 0.8635,
+        "train_score": 0.9506,
+        "generalization_gap": 0.0822,
+        "mae": 1.1235,
+        "mse": 2.714,
+        "rmse": 1.6474,
+        "r2": 0.8684
+      }
+    }
+  ]
+}

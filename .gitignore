@@ -1,0 +1,67 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Environment variables & secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# MLflow local tracking & databases
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+*.db
+*.sqlite
+*.sqlite3
+
+# DVC local cache & temp files (DVC will also manage folder-level .gitignore)
+.dvc/cache/
+.dvc/tmp/
+.dvc-local-remote/
+
+# Large data & trained model binaries (managed by DVC / pipeline)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.joblib
+models/artifacts/*.joblib
+models/artifacts/*.pkl
+
+# Monitoring & runtime logs
+logs/
+*.log
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

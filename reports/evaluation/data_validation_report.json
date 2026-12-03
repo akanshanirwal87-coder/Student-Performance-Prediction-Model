@@ -1,0 +1,15 @@
+{
+  "is_valid": true,
+  "schema_mode": "uci_absences",
+  "row_count": 395,
+  "column_count": 33,
+  "missing_columns": [],
+  "unexpected_columns": [],
+  "dtype_errors": {},
+  "range_errors": {},
+  "category_errors": {},
+  "missing_values_by_column": {},
+  "total_missing_values": 0,
+  "duplicate_rows": 0,
+  "warnings": []
+}

@@ -1,0 +1,62 @@
+# Model, Schema, and Application Configuration
+# Paths are relative to the repository root unless overridden by environment variables.
+
+paths:
+  raw_data: data/raw/student-mat.csv
+  processed_dir: data/processed
+  artifacts_dir: models/artifacts
+  figures_dir: reports/figures
+  evaluation_dir: reports/evaluation
+  monitoring_db: data/monitoring.db
+
+uci_schema:
+  delimiter: ";"
+  target_column: G3
+  numeric_columns:
+    age: {min: 15, max: 22}
+    Medu: {min: 0, max: 4}
+    Fedu: {min: 0, max: 4}
+    traveltime: {min: 1, max: 4}
+    studytime: {min: 1, max: 4}
+    failures: {min: 0, max: 4}
+    famrel: {min: 1, max: 5}
+    freetime: {min: 1, max: 5}
+    goout: {min: 1, max: 5}
+    Dalc: {min: 1, max: 5}
+    Walc: {min: 1, max: 5}
+    health: {min: 1, max: 5}
+    absences: {min: 0, max: 93}
+    G1: {min: 0, max: 20}
+    G2: {min: 0, max: 20}
+    G3: {min: 0, max: 20}
+  categorical_columns:
+    school: ["GP", "MS"]
+    sex: ["F", "M"]
+    address: ["U", "R"]
+    famsize: ["LE3", "GT3"]
+    Pstatus: ["T", "A"]
+    Mjob: ["teacher", "health", "services", "at_home", "other"]
+    Fjob: ["teacher", "health", "services", "at_home", "other"]
+    reason: ["home", "reputation", "course", "other"]
+    guardian: ["mother", "father", "other"]
+    schoolsup: ["yes", "no"]
+    famsup: ["yes", "no"]
+    paid: ["yes", "no"]
+    activities: ["yes", "no"]
+    nursery: ["yes", "no"]
+    higher: ["yes", "no"]
+    internet: ["yes", "no"]
+    romantic: ["yes", "no"]
+
+attendance_schema:
+  # Optional schema for datasets providing actual class attendance counts.
+  # attendance_percentage is strictly computed as (attended_classes / total_classes) * 100.
+  required_columns:
+    - total_classes
+    - attended_classes
+  derived_column: attendance_percentage
+
+monitoring:
+  drift_absences_z_threshold: 2.5
+  drift_grade_z_threshold: 2.5
+  min_records_for_drift: 20

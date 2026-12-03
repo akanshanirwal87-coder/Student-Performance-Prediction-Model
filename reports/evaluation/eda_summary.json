@@ -1,0 +1,51 @@
+{
+  "dataset": "data/raw/student-mat.csv",
+  "rows": 395,
+  "columns": 33,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "zero_g3_count": 38,
+  "g3_stats": {
+    "mean": 10.415,
+    "std": 4.581,
+    "min": 0,
+    "median": 11.0,
+    "max": 20
+  },
+  "absences_stats": {
+    "mean": 5.709,
+    "median": 4.0,
+    "max": 75
+  },
+  "performance_category_counts": {
+    "At Risk": 130,
+    "Average": 165,
+    "Good": 76,
+    "Excellent": 24
+  },
+  "correlations_with_G3": {
+    "G2": 0.9049,
+    "G1": 0.8015,
+    "failures": -0.3604,
+    "Medu": 0.2171,
+    "age": -0.1616,
+    "Fedu": 0.1525,
+    "goout": -0.1328,
+    "traveltime": -0.1171,
+    "studytime": 0.0978,
+    "health": -0.0613,
+    "Dalc": -0.0547,
+    "Walc": -0.0519,
+    "famrel": 0.0514,
+    "absences": 0.0342,
+    "freetime": 0.0113
+  },
+  "generated_figures": [
+    "D:\\minor_project\\Student-Performance-Prediction-Model\\reports\\figures\\grade_distribution.png",
+    "D:\\minor_project\\Student-Performance-Prediction-Model\\reports\\figures\\studytime_distribution.png",
+    "D:\\minor_project\\Student-Performance-Prediction-Model\\reports\\figures\\absences_vs_final_grade.png",
+    "D:\\minor_project\\Student-Performance-Prediction-Model\\reports\\figures\\previous_grades_vs_final_grade.png",
+    "D:\\minor_project\\Student-Performance-Prediction-Model\\reports\\figures\\correlation_heatmap.png",
+    "D:\\minor_project\\Student-Performance-Prediction-Model\\reports\\figures\\performance_category_distribution.png"
+  ]
+}

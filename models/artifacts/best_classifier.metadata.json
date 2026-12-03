@@ -1,0 +1,39 @@
+{
+  "model_name": "decision_tree_classifier",
+  "task_type": "classification",
+  "algorithm": "DecisionTreeClassifier",
+  "best_params": {
+    "max_depth": 3,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2
+  },
+  "cv_folds": 5,
+  "cv_scoring": "f1_weighted",
+  "cv_best_score": 0.8316,
+  "train_score": 0.8704,
+  "random_state": 42,
+  "model_version": "v1",
+  "dataset_fingerprint": "e47f9ee225e1",
+  "schema_mode": "uci_absences",
+  "train_rows": 316,
+  "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\best_classifier.joblib",
+  "saved_at_utc": "2026-12-03T15:14:22.082473+00:00",
+  "selected_model": "decision_tree_classifier",
+  "selection_rationale": "Selected `decision_tree_classifier` using multi-criteria scoring (weighted F1=0.8864, macro F1=0.9108, At-Risk recall=0.8846, accuracy=0.8861, generalization gap=0.0000) rather than accuracy alone, ensuring balanced sensitivity to At-Risk students.",
+  "test_metrics": {
+    "accuracy": 0.8861,
+    "precision_weighted": 0.8924,
+    "recall_weighted": 0.8861,
+    "f1_weighted": 0.8864,
+    "precision_macro": 0.9295,
+    "recall_macro": 0.8984,
+    "f1_macro": 0.9108,
+    "at_risk_recall": 0.8846,
+    "labels": [
+      "At Risk",
+      "Average",
+      "Good",
+      "Excellent"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# Add patterns of files/directories DVC should ignore when scanning workspace
+venv/
+.git/
+__pycache__/
+.pytest_cache/
+mlruns/
+mlartifacts/
+mlflow.db
+logs/

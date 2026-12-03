@@ -1,0 +1,41 @@
+# Virtual environments & caches
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Git & DVC internal storage
+.git/
+.gitignore
+.dvc/
+.dvc-local-remote/
+
+# Local MLflow & SQLite state
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & local environment files
+.env
+.env.*
+*.key
+*.pem
+
+# Exclude local binary data & trained models so Docker build prepares them explicitly
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.joblib
+models/artifacts/*.joblib
+
+# Logs & docs noise
+logs/
+*.log
+notebooks/

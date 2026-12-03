@@ -1,0 +1,88 @@
+{
+  "model_version": "v1",
+  "dataset_fingerprint": "e47f9ee225e1",
+  "models": {
+    "decision_tree_classifier": {
+      "model_name": "decision_tree_classifier",
+      "task_type": "classification",
+      "algorithm": "DecisionTreeClassifier",
+      "best_params": {
+        "max_depth": 3,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2
+      },
+      "cv_folds": 5,
+      "cv_scoring": "f1_weighted",
+      "cv_best_score": 0.8316,
+      "train_score": 0.8704,
+      "random_state": 42,
+      "model_version": "v1",
+      "dataset_fingerprint": "e47f9ee225e1",
+      "schema_mode": "uci_absences",
+      "train_rows": 316,
+      "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\decision_tree_classifier_v1.joblib"
+    },
+    "random_forest_classifier": {
+      "model_name": "random_forest_classifier",
+      "task_type": "classification",
+      "algorithm": "RandomForestClassifier",
+      "best_params": {
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "min_samples_split": 5,
+        "n_estimators": 200
+      },
+      "cv_folds": 5,
+      "cv_scoring": "f1_weighted",
+      "cv_best_score": 0.8419,
+      "train_score": 0.9905,
+      "random_state": 42,
+      "model_version": "v1",
+      "dataset_fingerprint": "e47f9ee225e1",
+      "schema_mode": "uci_absences",
+      "train_rows": 316,
+      "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\random_forest_classifier_v1.joblib"
+    },
+    "decision_tree_regressor": {
+      "model_name": "decision_tree_regressor",
+      "task_type": "regression",
+      "algorithm": "DecisionTreeRegressor",
+      "best_params": {
+        "max_depth": 3,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2
+      },
+      "cv_folds": 5,
+      "cv_scoring": "r2",
+      "cv_best_score": 0.7973,
+      "train_score": 0.8715,
+      "random_state": 42,
+      "model_version": "v1",
+      "dataset_fingerprint": "e47f9ee225e1",
+      "schema_mode": "uci_absences",
+      "train_rows": 316,
+      "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\decision_tree_regressor_v1.joblib"
+    },
+    "random_forest_regressor": {
+      "model_name": "random_forest_regressor",
+      "task_type": "regression",
+      "algorithm": "RandomForestRegressor",
+      "best_params": {
+        "max_depth": 12,
+        "min_samples_leaf": 4,
+        "min_samples_split": 2,
+        "n_estimators": 200
+      },
+      "cv_folds": 5,
+      "cv_scoring": "r2",
+      "cv_best_score": 0.8635,
+      "train_score": 0.9506,
+      "random_state": 42,
+      "model_version": "v1",
+      "dataset_fingerprint": "e47f9ee225e1",
+      "schema_mode": "uci_absences",
+      "train_rows": 316,
+      "artifact_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\models\\artifacts\\random_forest_regressor_v1.joblib"
+    }
+  }
+}

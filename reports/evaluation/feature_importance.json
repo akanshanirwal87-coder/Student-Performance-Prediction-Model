@@ -1,0 +1,168 @@
+{
+  "classification_model": "decision_tree_classifier",
+  "classification_importances": [
+    {
+      "feature": "G2",
+      "importance": 0.9116132450886463
+    },
+    {
+      "feature": "grade_avg_g1_g2",
+      "importance": 0.06381951034386094
+    },
+    {
+      "feature": "Fjob_other",
+      "importance": 0.020693839256764487
+    },
+    {
+      "feature": "traveltime",
+      "importance": 0.003873405310728304
+    },
+    {
+      "feature": "studytime",
+      "importance": 0.0
+    },
+    {
+      "feature": "failures",
+      "importance": 0.0
+    },
+    {
+      "feature": "Medu",
+      "importance": 0.0
+    },
+    {
+      "feature": "age",
+      "importance": 0.0
+    },
+    {
+      "feature": "freetime",
+      "importance": 0.0
+    },
+    {
+      "feature": "famrel",
+      "importance": 0.0
+    },
+    {
+      "feature": "goout",
+      "importance": 0.0
+    },
+    {
+      "feature": "Dalc",
+      "importance": 0.0
+    },
+    {
+      "feature": "health",
+      "importance": 0.0
+    },
+    {
+      "feature": "Walc",
+      "importance": 0.0
+    },
+    {
+      "feature": "G1",
+      "importance": 0.0
+    },
+    {
+      "feature": "Fedu",
+      "importance": 0.0
+    },
+    {
+      "feature": "grade_trend_g2_g1",
+      "importance": 0.0
+    },
+    {
+      "feature": "parent_edu_avg",
+      "importance": 0.0
+    },
+    {
+      "feature": "alcohol_avg",
+      "importance": 0.0
+    },
+    {
+      "feature": "support_count",
+      "importance": 0.0
+    }
+  ],
+  "regression_model": "random_forest_regressor",
+  "regression_importances": [
+    {
+      "feature": "G2",
+      "importance": 0.4477008762796613
+    },
+    {
+      "feature": "grade_avg_g1_g2",
+      "importance": 0.3804900176434467
+    },
+    {
+      "feature": "absences",
+      "importance": 0.10893839766308724
+    },
+    {
+      "feature": "age",
+      "importance": 0.013815137490933596
+    },
+    {
+      "feature": "grade_trend_g2_g1",
+      "importance": 0.0052277585079674475
+    },
+    {
+      "feature": "activities_yes",
+      "importance": 0.00420079911893885
+    },
+    {
+      "feature": "guardian_mother",
+      "importance": 0.0031594003325180735
+    },
+    {
+      "feature": "activities_no",
+      "importance": 0.0029571322614944866
+    },
+    {
+      "feature": "G1",
+      "importance": 0.0027309303482042865
+    },
+    {
+      "feature": "reason_home",
+      "importance": 0.0026580687183557186
+    },
+    {
+      "feature": "Walc",
+      "importance": 0.002250359406308148
+    },
+    {
+      "feature": "studytime",
+      "importance": 0.0020937338085140972
+    },
+    {
+      "feature": "reason_course",
+      "importance": 0.0019576029978501668
+    },
+    {
+      "feature": "famrel",
+      "importance": 0.0018593704928763601
+    },
+    {
+      "feature": "paid_yes",
+      "importance": 0.0016550699434901325
+    },
+    {
+      "feature": "health",
+      "importance": 0.0016464028003238616
+    },
+    {
+      "feature": "failures",
+      "importance": 0.0016134678304574864
+    },
+    {
+      "feature": "paid_no",
+      "importance": 0.0015095348918148356
+    },
+    {
+      "feature": "alcohol_avg",
+      "importance": 0.001338142592718875
+    },
+    {
+      "feature": "parent_edu_avg",
+      "importance": 0.0010957623934722584
+    }
+  ]
+}

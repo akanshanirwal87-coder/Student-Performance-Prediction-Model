@@ -1,0 +1,25 @@
+{
+  "initial_rows": 395,
+  "duplicates_removed": 0,
+  "clean_rows": 395,
+  "missing_values_in_raw": 0,
+  "schema_mode": "uci_absences",
+  "test_size": 0.2,
+  "random_state": 42,
+  "train_rows": 316,
+  "test_rows": 79,
+  "train_category_distribution": {
+    "Average": 132,
+    "At Risk": 104,
+    "Good": 61,
+    "Excellent": 19
+  },
+  "test_category_distribution": {
+    "Average": 33,
+    "At Risk": 26,
+    "Good": 15,
+    "Excellent": 5
+  },
+  "train_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\data\\processed\\train.csv",
+  "test_path": "D:\\minor_project\\Student-Performance-Prediction-Model\\data\\processed\\test.csv"
+}
